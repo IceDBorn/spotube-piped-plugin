@@ -6,7 +6,7 @@ Notes for coding agents working in this repository. [README.md](README.md) cover
 
 ## Project
 
-A Spotube Nightly plugin that provides the audio, metadata and scrobble roles through a Piped instance. It is
+A Spotube 6.0.0+ plugin that provides the audio, metadata and scrobble roles through a Piped instance. It is
 Kotlin Multiplatform. The shipped plugin is a JS bundle that runs in Zipline's QuickJS inside Spotube. The JVM
 target exists only for tests.
 

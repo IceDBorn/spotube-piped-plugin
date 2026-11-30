@@ -1,8 +1,9 @@
 # spotube-piped-plugin
 
-Spotube Nightly plugin that provides the audio, the metadata and the scrobble role through a Piped instance you
-choose. It needs no Google account, and a Piped account is optional. The roles are independent: pick any combination
-of them.
+Spotube plugin that provides the audio, the metadata and the scrobble role through a Piped instance you choose. It
+needs no Google account, and a Piped account is optional. The roles are independent: pick any combination of them.
+
+It needs Spotube 6.0.0 or newer. Plugin versions up to 0.0.11 target plugin API 0.0.1, which Spotube 6.0.0 refuses.
 
 ## Install
 
@@ -12,8 +13,8 @@ prerelease there is rebuilt from every push to `main` that changes more than the
 To build from source:
 
 1. Build the plugin (see [Build](#build)).
-2. In Spotube Nightly, open Settings -> Manage plugins -> Install a Plugin -> Install from file or URL. If you
-   built with `--serve`, paste one of the URLs it prints.
+2. In Spotube, open Settings -> Manage Plugins -> Install a Plugin and pick the file, or paste a URL and press
+   Download. If you built with `--serve`, paste one of the URLs it prints.
 
 ## Setup
 
@@ -66,7 +67,7 @@ Done on the form opened from Logout keeps the session without a check.
 
 - **Audio**: searches YouTube Music first and falls back to plain YouTube when the match is weak.
 - **Metadata**: tracks, albums, artists, playlists, search and a Home screen.
-- **Scrobbling**: takes the scrobble role and writes what Spotube Nightly reports into the play history that Home
+- **Scrobbling**: takes the scrobble role and writes what Spotube reports into the play history that Home
   reads, so history fills even when Piped is not the audio plugin, as long as the tracks come from Piped's
   metadata. With an account signed in, the history syncs between your devices, see
   [History sync](#history-sync).
@@ -113,7 +114,7 @@ Done on the form opened from Logout keeps the session without a check.
 
 The plugin keeps its own play history on the device, from two sources:
 
-- **Scrobbles.** With Piped selected as the scrobble plugin, Spotube Nightly reports a play once a track has really
+- **Scrobbles.** With Piped selected as the scrobble plugin, Spotube reports a play once a track has really
   played, after half its length or 240 seconds, whichever comes first. From the first such report on, the scrobbles
   are the history, and a track the player only preloaded is not counted.
 - **Audio resolves.** Until the first scrobble arrives, every track the plugin resolves audio for counts as a play.
@@ -125,7 +126,7 @@ minutes when the duration is unknown), counts once, so one listen is not two pla
 for the session only and is not stored. A scrobble for a track Piped cannot resolve, for example a track that came
 from another metadata plugin, is dropped and the audio role keeps feeding the history for it.
 
-Spotube Nightly caches Home until it restarts or you sign in or out. On a phone, pulling Home down also reloads
+Spotube caches Home until it restarts or you sign in or out. On a phone, pulling Home down also reloads
 it. A region change shows up after one of those.
 
 ### History sync
@@ -148,7 +149,7 @@ without a scrobble.
   300 plays wait on the device while it cannot reach the instance. The plugin tries a video the instance refuses 4
   times, at least 6 hours apart, and then drops it from the upload. The play stays in the history of the device.
 
-Home shows the merged plays once Spotube Nightly reloads it, after a restart or, on a phone, a pull down on Home.
+Home shows the merged plays once Spotube reloads it, after a restart or, on a phone, a pull down on Home.
 
 Library -> Playlists does not list the playlist. Like every Piped playlist, anyone who has its id can read it, and
 a plugin version from before this feature lists it as a normal playlist. Removing rows on the web, or deleting the
@@ -287,23 +288,20 @@ sign-in and when a write to the account fails, so check a log before sharing it.
 - Devices on a plugin version from before play sync keep writing the history playlist, and a device with storage
   active no longer reads it, so plays do not pass between the two.
 - Play history is per device, so a device signed in to two accounts shares its play counts with both.
-- Spotube Nightly has a Region setting (Settings -> Language & Region), but it does not pass it to plugins yet.
-- Spotube Nightly does not pass its theme colors to plugins, so the settings form cannot follow the app theme. The
+- Spotube has a Region setting (Settings -> Language and Region), but it does not pass it to plugins yet.
+- Spotube does not pass its theme colors to plugins, so the settings form cannot follow the app theme. The
   form has its own light/dark toggle, remembered between openings, and does not switch itself when you change the
   theme in Spotube.
-- Spotube Nightly has no settings button for plugins yet, only Login and Logout. The plugin opens its settings
+- Spotube has no settings button for plugins yet, only Login and Logout. The plugin opens its settings
   form from that button, so while an account is signed in, the button reads Logout but opens the settings. To
-  sign out, press **Log out** on the Login tab. Spotube Nightly also clears the plugin's web view data on every
+  sign out, press **Log out** on the Login tab. Spotube also clears the plugin's web view data on every
   press of Logout, which does not affect the Piped session.
-- Spotube Nightly sends scrobbles to plugins since its commit `fab60107` of 2 October 2026. On an older build,
-  selecting Piped as the scrobble plugin has no effect. Play history keeps coming from the tracks the plugin
-  resolves audio for, see [Features](#features), and the plugin uploads nothing to the history log.
-- Spotube Nightly asks plugins for updates at startup and when the selected plugins change, and only with
+- Spotube asks plugins for updates at startup and when the selected plugins change, and only with
   Settings -> Updates -> *Automatically check for updates* on. It shows one update prompt at a time, so a newer
   build can wait for the next start. To update sooner, install from one of these URLs again:
   - stable: `https://github.com/IceDBorn/spotube-piped-plugin/releases/latest/download/spotube-plugin-piped.smplug`
   - nightly: `https://github.com/IceDBorn/spotube-piped-plugin/releases/download/nightly/spotube-plugin-piped.smplug`
-- Spotube Nightly shows its "Liked tracks" card in Library -> Playlists only when the plugin returns at least one
+- Spotube shows its "Liked tracks" card in Library -> Playlists only when the plugin returns at least one
   playlist. To keep the card reachable, the plugin adds a generated "Recently played" playlist, holding the last 50
   tracks you played. With no history yet it shows a "Liked Songs" playlist of your saved tracks instead, and with
   neither it adds nothing. The Library playlist setting controls the entry: *Only when there are no playlists* adds

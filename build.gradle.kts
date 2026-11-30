@@ -14,7 +14,7 @@ spotubePlugin {
     name = "Piped"
     // Nightly CI passes -PpluginVersion=<x.y.(z+1)>-nightly.<run>; a plain build uses the last stable.
     version = providers.gradleProperty("pluginVersion").getOrElse("0.0.1")
-    apiVersion = "0.0.1"
+    apiVersion = "0.1.0"
     description =
         "YouTube Music audio, metadata (tracks, albums, artists, playlists, search) and scrobbling to a play history via a Piped instance you choose in the plugin settings (no default instance). Saved items and the play history sync to the account when online and stay cached on this device for offline use"
     author = "IceDBorn"

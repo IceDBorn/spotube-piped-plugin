@@ -498,7 +498,7 @@ positions at the head the trim finds no row, and the log grows past the cap.
 
 ## Endless playback
 
-`EndlessPlayback` in `metadata/EndlessPlayback.kt` answers `recommendationsBasedOnTracks`, which Spotube Nightly
+`EndlessPlayback` in `metadata/EndlessPlayback.kt` answers `recommendationsBasedOnTracks`, which Spotube
 calls only for endless playback. The host calls it when the last song of the queue starts, with a limit of 20. The
 seeds are the whole queue while it holds 5 songs or fewer, and otherwise 5 songs picked at random from the whole
 queue, played ones included. The host appends the batch without removing repeats, and an empty batch ends
